@@ -12,6 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.2",
+    "svelte": "^5.63.0",
+    "typescript": "^6.0.3"
   }
 }
