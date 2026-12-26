@@ -1,0 +1,76 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	subtitle?: string;
+}
+
+const { id, title, subtitle } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<section id={id} class="section-frame" aria-labelledby={headingId}>
+	<div class="container section-grid">
+		<div class="section-rail">
+			<h2 id={headingId} class="section-title">{title}</h2>
+			{subtitle && <p class="section-subtitle">{subtitle}</p>}
+		</div>
+
+		<div class="section-content">
+			<slot />
+		</div>
+	</div>
+</section>
+
+<style>
+	.section-frame {
+		border-top: var(--border-thick) solid var(--color-border);
+		padding-block: clamp(3.5rem, 7vw, 6rem);
+	}
+
+	.section-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+
+	.section-rail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+	}
+
+	.section-title {
+		font-family: var(--font-display);
+		font-size: var(--text-2xl);
+		font-weight: 700;
+		line-height: 1.05;
+		letter-spacing: -0.025em;
+		text-transform: uppercase;
+	}
+
+	.section-subtitle {
+		margin-top: var(--space-2);
+		max-width: 34ch;
+		font-size: var(--text-sm);
+		color: var(--color-ink-muted);
+		line-height: 1.55;
+	}
+
+	.section-content {
+		min-width: 0;
+	}
+
+	@media (min-width: 960px) {
+		.section-grid {
+			grid-template-columns: var(--rail-width) minmax(0, 1fr);
+			gap: var(--space-12);
+		}
+
+		.section-rail {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-8));
+			align-self: start;
+		}
+	}
+</style>

@@ -1,0 +1,48 @@
+---
+import { PROJECTS } from '../../config/profile';
+import type { Dictionary } from '../../i18n';
+import SectionFrame from '../layout/SectionFrame.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+
+interface Props {
+	dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<SectionFrame
+	id="projects"
+	title={dict.projects.title}
+	subtitle={dict.projects.subtitle}
+>
+	<div class="projects-list">
+		{
+			PROJECTS.map((project) => {
+				const copy = dict.projects.items[project.id];
+				if (!copy) return null;
+				return (
+					<ProjectCard
+						project={project}
+						copy={copy}
+						repoLabel={dict.projects.repoLabel}
+						liveLabel={dict.projects.liveLabel}
+						externalLinkSuffix={dict.a11y.externalLinkSuffix}
+					/>
+				);
+			})
+		}
+	</div>
+</SectionFrame>
+
+<style>
+	.projects-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.projects-list :global(.project-card:last-child) {
+		padding-bottom: 0;
+		border-bottom: none;
+	}
+</style>

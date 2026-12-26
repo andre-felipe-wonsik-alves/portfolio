@@ -1,0 +1,76 @@
+---
+import { LOCALES, LOCALE_META, type Locale } from '../../i18n';
+
+interface Props {
+	currentLocale: Locale;
+	ariaLabel: string;
+}
+
+const { currentLocale, ariaLabel } = Astro.props;
+---
+
+<nav class="locale-switcher" aria-label={ariaLabel}>
+	{
+		LOCALES.map((locale) => {
+			const meta = LOCALE_META[locale];
+			const isActive = locale === currentLocale;
+			return (
+				<a
+					href={meta.href}
+					hreflang={locale}
+					aria-current={isActive ? 'page' : undefined}
+					title={meta.nativeName}
+					class:list={['locale-link', isActive && 'locale-link--active']}
+				>
+					{meta.shortLabel}
+				</a>
+			);
+		})
+	}
+</nav>
+
+<style>
+	.locale-switcher {
+		display: inline-flex;
+		align-items: stretch;
+		border: var(--border-thin) solid var(--color-border);
+		background-color: var(--color-bg-elevated);
+	}
+
+	.locale-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 40px;
+		min-height: 44px;
+		padding: 0 var(--space-2);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		text-decoration: none;
+		color: var(--color-ink);
+		transition:
+			background-color var(--transition-snap),
+			color var(--transition-snap);
+	}
+
+	.locale-link + .locale-link {
+		border-left: var(--border-thin) solid var(--color-border);
+	}
+
+	.locale-link:hover {
+		background-color: var(--color-ink);
+		color: var(--color-bg);
+	}
+
+	.locale-link--active {
+		background-color: var(--color-accent-surface);
+		color: var(--color-accent-ink);
+	}
+
+	.locale-link--active:hover {
+		background-color: var(--color-accent-surface);
+		color: var(--color-accent-ink);
+	}
+</style>

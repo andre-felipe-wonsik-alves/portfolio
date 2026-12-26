@@ -1,0 +1,77 @@
+/* ==========================================================================
+   GLOBAL COLOR PALETTE
+   --------------------------------------------------------------------------
+   Este é o único arquivo de paleta do site. Para testar novas combinações
+   (ex.: outro tom de cimento, laranja industrial, azul cobalto, vermelho),
+   basta alterar os valores base (--palette-*) abaixo.
+
+   Mantenha bom contraste entre:
+   - bg / ink e bg / ink-muted
+   - accent-surface / accent-ink (preenchimento de botões e destaques)
+   - bg / accent-text (textos e índices em cor de destaque)
+   ========================================================================== */
+
+:root {
+	/* --- Tema Claro (Cimento Claro + Verde Sinal) --- */
+	--palette-light-bg: #e4e3de;
+	--palette-light-surface: #ecebe6;
+	--palette-light-subtle: #d7d6d0;
+	--palette-light-ink: #121311;
+	--palette-light-ink-muted: #474943;
+	--palette-light-border: #121311;
+	--palette-light-border-subtle: #b4b3ac;
+	--palette-light-accent-surface: #1ad660;
+	--palette-light-accent-text: #00662a;
+	--palette-light-accent-ink: #0e100d;
+	--palette-light-accent-border: #007a33;
+	--palette-light-texture-opacity: 0.045;
+
+	/* --- Tema Escuro (Basalto / Concreto Escuro + Verde Sinal) --- */
+	--palette-dark-bg: #151614;
+	--palette-dark-surface: #1d1f1c;
+	--palette-dark-subtle: #262925;
+	--palette-dark-ink: #ecebe6;
+	--palette-dark-ink-muted: #a4a69e;
+	--palette-dark-border: #ecebe6;
+	--palette-dark-border-subtle: #343732;
+	--palette-dark-accent-surface: #22e36b;
+	--palette-dark-accent-text: #2ee874;
+	--palette-dark-accent-ink: #0e100d;
+	--palette-dark-accent-border: #22e36b;
+	--palette-dark-texture-opacity: 0.06;
+}
+
+/* Mapeamento semântico: Claro (padrão) */
+:root,
+[data-theme='light'] {
+	color-scheme: light;
+	--color-bg: var(--palette-light-bg);
+	--color-bg-elevated: var(--palette-light-surface);
+	--color-bg-subtle: var(--palette-light-subtle);
+	--color-ink: var(--palette-light-ink);
+	--color-ink-muted: var(--palette-light-ink-muted);
+	--color-border: var(--palette-light-border);
+	--color-border-subtle: var(--palette-light-border-subtle);
+	--color-accent-surface: var(--palette-light-accent-surface);
+	--color-accent-text: var(--palette-light-accent-text);
+	--color-accent-ink: var(--palette-light-accent-ink);
+	--color-accent-border: var(--palette-light-accent-border);
+	--texture-opacity: var(--palette-light-texture-opacity);
+}
+
+/* Mapeamento semântico: Escuro */
+[data-theme='dark'] {
+	color-scheme: dark;
+	--color-bg: var(--palette-dark-bg);
+	--color-bg-elevated: var(--palette-dark-surface);
+	--color-bg-subtle: var(--palette-dark-subtle);
+	--color-ink: var(--palette-dark-ink);
+	--color-ink-muted: var(--palette-dark-ink-muted);
+	--color-border: var(--palette-dark-border);
+	--color-border-subtle: var(--palette-dark-border-subtle);
+	--color-accent-surface: var(--palette-dark-accent-surface);
+	--color-accent-text: var(--palette-dark-accent-text);
+	--color-accent-ink: var(--palette-dark-accent-ink);
+	--color-accent-border: var(--palette-dark-accent-border);
+	--texture-opacity: var(--palette-dark-texture-opacity);
+}

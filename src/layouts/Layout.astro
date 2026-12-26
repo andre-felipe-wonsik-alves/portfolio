@@ -1,22 +1,69 @@
 ---
+import '../styles/global.css';
+import { LOCALES, LOCALE_META, type Locale } from '../i18n';
+
 interface Props {
-	title?: string;
+	locale: Locale;
+	title: string;
+	description: string;
+	skipToContentLabel: string;
 }
 
-const { title = 'Portfolio' } = Astro.props;
+const { locale, title, description, skipToContentLabel } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+
+		{
+			LOCALES.map((loc) => (
+				<link rel="alternate" hreflang={loc} href={LOCALE_META[loc].href} />
+			))
+		}
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<script is:inline>
+			(function () {
+				var storageKey = 'portfolio-theme';
+				var theme = 'light';
+				try {
+					var stored = localStorage.getItem(storageKey);
+					if (stored === 'dark' || stored === 'light') {
+						theme = stored;
+					} else if (
+						window.matchMedia &&
+						window.matchMedia('(prefers-color-scheme: dark)').matches
+					) {
+						theme = 'dark';
+					}
+				} catch (e) {
+					if (
+						window.matchMedia &&
+						window.matchMedia('(prefers-color-scheme: dark)').matches
+					) {
+						theme = 'dark';
+					}
+				}
+				document.documentElement.dataset.theme = theme;
+			})();
+		</script>
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">{skipToContentLabel}</a>
 		<slot />
 	</body>
 </html>
