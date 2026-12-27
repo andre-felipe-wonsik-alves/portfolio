@@ -13,6 +13,7 @@
 	--palette-light-accent-border: #007a33;
 	--palette-light-texture-opacity: 0.14;
 	--palette-light-vignette: rgba(18, 19, 17, 0.14);
+	--palette-light-ca-cell: rgba(18, 19, 17, 0.11);
 
 	--palette-dark-bg: #151614;
 	--palette-dark-surface: #1d1f1c;
@@ -27,6 +28,7 @@
 	--palette-dark-accent-border: #22e36b;
 	--palette-dark-texture-opacity: 0.11;
 	--palette-dark-vignette: rgba(0, 0, 0, 0.42);
+	--palette-dark-ca-cell: rgba(236, 235, 230, 0.1);
 }
 
 :root,
@@ -46,6 +48,7 @@
 	--texture-opacity: var(--palette-light-texture-opacity);
 	--texture-blend: multiply;
 	--color-vignette: var(--palette-light-vignette);
+	--color-ca-cell: var(--palette-light-ca-cell);
 }
 
 [data-theme='dark'] {
@@ -64,4 +67,5 @@
 	--texture-opacity: var(--palette-dark-texture-opacity);
 	--texture-blend: screen;
 	--color-vignette: var(--palette-dark-vignette);
+	--color-ca-cell: var(--palette-dark-ca-cell);
 }

@@ -30,7 +30,6 @@ export interface Dictionary {
 		links: string;
 	};
 	hero: {
-		eyebrow: string;
 		role: string;
 		summary: string;
 		ctaProjects: string;
@@ -43,7 +42,6 @@ export interface Dictionary {
 		metaStatusValue: string;
 	};
 	about: {
-		index: string;
 		title: string;
 		lead: string;
 		paragraphs: string[];
