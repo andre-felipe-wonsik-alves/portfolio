@@ -109,7 +109,6 @@ export const en: Dictionary = {
 		},
 	},
 	footer: {
-		builtWith: 'Built with Astro + Svelte',
 		backToTop: 'Top',
 	},
 };

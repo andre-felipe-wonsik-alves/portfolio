@@ -1,18 +1,5 @@
-/* ==========================================================================
-   GLOBAL COLOR PALETTE
-   --------------------------------------------------------------------------
-   Este é o único arquivo de paleta do site. Para testar novas combinações
-   (ex.: outro tom de cimento, laranja industrial, azul cobalto, vermelho),
-   basta alterar os valores base (--palette-*) abaixo.
-
-   Mantenha bom contraste entre:
-   - bg / ink e bg / ink-muted
-   - accent-surface / accent-ink (preenchimento de botões e destaques)
-   - bg / accent-text (textos e índices em cor de destaque)
-   ========================================================================== */
 
 :root {
-	/* --- Tema Claro (Cimento Claro + Verde Sinal) --- */
 	--palette-light-bg: #e4e3de;
 	--palette-light-surface: #ecebe6;
 	--palette-light-subtle: #d7d6d0;
@@ -24,9 +11,9 @@
 	--palette-light-accent-text: #00662a;
 	--palette-light-accent-ink: #0e100d;
 	--palette-light-accent-border: #007a33;
-	--palette-light-texture-opacity: 0.045;
+	--palette-light-texture-opacity: 0.14;
+	--palette-light-vignette: rgba(18, 19, 17, 0.14);
 
-	/* --- Tema Escuro (Basalto / Concreto Escuro + Verde Sinal) --- */
 	--palette-dark-bg: #151614;
 	--palette-dark-surface: #1d1f1c;
 	--palette-dark-subtle: #262925;
@@ -38,10 +25,10 @@
 	--palette-dark-accent-text: #2ee874;
 	--palette-dark-accent-ink: #0e100d;
 	--palette-dark-accent-border: #22e36b;
-	--palette-dark-texture-opacity: 0.06;
+	--palette-dark-texture-opacity: 0.11;
+	--palette-dark-vignette: rgba(0, 0, 0, 0.42);
 }
 
-/* Mapeamento semântico: Claro (padrão) */
 :root,
 [data-theme='light'] {
 	color-scheme: light;
@@ -57,9 +44,10 @@
 	--color-accent-ink: var(--palette-light-accent-ink);
 	--color-accent-border: var(--palette-light-accent-border);
 	--texture-opacity: var(--palette-light-texture-opacity);
+	--texture-blend: multiply;
+	--color-vignette: var(--palette-light-vignette);
 }
 
-/* Mapeamento semântico: Escuro */
 [data-theme='dark'] {
 	color-scheme: dark;
 	--color-bg: var(--palette-dark-bg);
@@ -74,4 +62,6 @@
 	--color-accent-ink: var(--palette-dark-accent-ink);
 	--color-accent-border: var(--palette-dark-accent-border);
 	--texture-opacity: var(--palette-dark-texture-opacity);
+	--texture-blend: screen;
+	--color-vignette: var(--palette-dark-vignette);
 }

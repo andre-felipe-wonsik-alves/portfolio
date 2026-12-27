@@ -1,5 +1,4 @@
 ---
-import { PROFILE } from '../../config/profile';
 import type { Dictionary, Locale } from '../../i18n';
 import LocaleSwitcher from '../ui/LocaleSwitcher.astro';
 import MobileNav from '../ui/MobileNav.svelte';
@@ -21,8 +20,7 @@ const navItems = [
 
 <header class="site-header">
 	<div class="container header-inner">
-		<a href="#top" class="brand" aria-label={PROFILE.fullName}>
-		</a>
+		<div class="header-spacer" aria-hidden="true"></div>
 
 		<nav class="desktop-nav" aria-label={dict.a11y.mainNav}>
 			{
@@ -77,30 +75,9 @@ const navItems = [
 		padding-block: var(--space-2);
 	}
 
-	.brand {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 44px;
-		padding-right: var(--space-2);
-		text-decoration: none;
-		font-family: var(--font-mono);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		transition: color var(--transition-snap);
-	}
-
-	.brand:hover {
-		color: var(--color-accent-text);
-	}
-
-	.brand-mark {
-		width: 0.75rem;
-		height: 0.75rem;
-		background-color: var(--color-accent-surface);
-		border: var(--border-thin) solid var(--color-border);
-		flex-shrink: 0;
+	.header-spacer {
+		width: 0;
+		height: 0;
 	}
 
 	.desktop-nav {

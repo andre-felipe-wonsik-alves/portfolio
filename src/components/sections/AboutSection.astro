@@ -12,7 +12,7 @@ interface Props {
 const { dict, initialAge } = Astro.props;
 ---
 
-<SectionFrame id="about"title={dict.about.title}>
+<SectionFrame id="about" title={dict.about.title}>
 	<div class="about-layout">
 		<div class="about-copy">
 			<p class="about-lead">{dict.about.lead}</p>
@@ -144,6 +144,15 @@ const { dict, initialAge } = Astro.props;
 			grid-template-columns: 11rem minmax(0, 1fr);
 			align-items: baseline;
 			gap: var(--space-4);
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.about-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+			align-items: start;
+			gap: var(--space-10);
 		}
 	}
 </style>

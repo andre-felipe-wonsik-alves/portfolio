@@ -62,7 +62,7 @@ const { dict, initialAge } = Astro.props;
 
 <style>
 	.hero {
-		padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem);
+		padding-block: clamp(2.5rem, 5.5vw, 4.75rem) clamp(2rem, 4.5vw, 3.5rem);
 	}
 
 	.hero-inner {
@@ -78,30 +78,8 @@ const { dict, initialAge } = Astro.props;
 		gap: var(--space-6);
 	}
 
-	.hero-eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		padding: var(--space-1) var(--space-3);
-		border: var(--border-thin) solid var(--color-border);
-		background-color: var(--color-bg-elevated);
-		font-family: var(--font-mono);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.eyebrow-dot {
-		width: 0.5rem;
-		height: 0.5rem;
-		background-color: var(--color-accent-surface);
-		border: var(--border-thin) solid var(--color-border);
-		flex-shrink: 0;
-	}
-
 	.hero-title {
-		max-width: 14ch;
+		max-width: 18ch;
 		font-family: var(--font-display);
 		font-size: var(--text-hero);
 		font-weight: 700;
@@ -112,7 +90,7 @@ const { dict, initialAge } = Astro.props;
 	}
 
 	.hero-summary {
-		max-width: 58ch;
+		max-width: 68ch;
 		font-size: var(--text-lg);
 		line-height: 1.55;
 		color: var(--color-ink-muted);

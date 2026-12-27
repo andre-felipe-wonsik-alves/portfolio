@@ -25,7 +25,7 @@ const headingId = `${id}-heading`;
 <style>
 	.section-frame {
 		border-top: var(--border-thick) solid var(--color-border);
-		padding-block: clamp(3.5rem, 7vw, 6rem);
+		padding-block: clamp(2.75rem, 5vw, 4.5rem);
 	}
 
 	.section-grid {
@@ -64,7 +64,7 @@ const headingId = `${id}-heading`;
 	@media (min-width: 960px) {
 		.section-grid {
 			grid-template-columns: var(--rail-width) minmax(0, 1fr);
-			gap: var(--space-12);
+			gap: clamp(2rem, 4vw, 3.5rem);
 		}
 
 		.section-rail {

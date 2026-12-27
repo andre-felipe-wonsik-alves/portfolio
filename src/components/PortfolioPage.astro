@@ -9,6 +9,7 @@ import AboutSection from './sections/AboutSection.astro';
 import HeroSection from './sections/HeroSection.astro';
 import LinksSection from './sections/LinksSection.astro';
 import ProjectsSection from './sections/ProjectsSection.astro';
+import BackToTop from './ui/BackToTop.astro';
 
 interface Props {
 	locale: Locale;
@@ -40,4 +41,5 @@ const initialAge = calculateAge(
 	</main>
 
 	<SiteFooter dict={dict} />
+	<BackToTop label={dict.footer.backToTop} />
 </Layout>
