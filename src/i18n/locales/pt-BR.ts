@@ -55,7 +55,6 @@ export const ptBR: Dictionary = {
 		},
 	},
 	projects: {
-		index: '02',
 		title: 'Projetos',
 		subtitle:
 			'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Seleção de experimentos e aplicações de exemplo.',
@@ -93,17 +92,14 @@ export const ptBR: Dictionary = {
 		},
 	},
 	links: {
-		index: '03',
 		title: 'Links',
 		subtitle:
-			'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Canais e referências externas.',
+			'Outros lugares que você pode encontrar coisas minhas.',
 		openLabel: 'Abrir',
 		descriptions: {
-			github: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-			linkedin: 'Sed do eiusmod tempor incididunt ut labore et dolore.',
-			email: 'Ut enim ad minim veniam, quis nostrud exercitation.',
-			x: 'Duis aute irure dolor in reprehenderit in voluptate.',
-			notes: 'Excepteur sint occaecat cupidatat non proident.',
+			github: 'Todos os meus projetos.',
+			itch: 'Alguns jogos que desenvolvi com amigos.',
+			notes: 'Meu jardim digital com todos meus estudos dos últimos anos.',
 		},
 	},
 	footer: {

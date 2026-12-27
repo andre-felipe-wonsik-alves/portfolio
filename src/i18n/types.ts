@@ -57,7 +57,6 @@ export interface Dictionary {
 		};
 	};
 	projects: {
-		index: string;
 		title: string;
 		subtitle: string;
 		repoLabel: string;
@@ -65,7 +64,6 @@ export interface Dictionary {
 		items: Record<string, ProjectCopy>;
 	};
 	links: {
-		index: string;
 		title: string;
 		subtitle: string;
 		openLabel: string;
