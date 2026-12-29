@@ -100,7 +100,7 @@ export const ptBR: Dictionary = {
 		subtitle:
 			'Alguns projetos pessoais que gostei de fazer.',
 		repoLabel: 'Repositório',
-		liveLabel: 'Demo',
+		liveLabel: 'Ver',
 		items: {
 			alpha: {
 				title: 'Homelab',
