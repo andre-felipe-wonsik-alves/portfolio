@@ -13,7 +13,7 @@ export interface ProjectItem {
 	index: string;
 	year: string;
 	stack: string[];
-	repoUrl: string;
+	repoUrl?: string;
 	liveUrl?: string;
 	/**
 	 * Opcional: URL externa de imagem (ex.: S3 bucket) a ser carregada no futuro.
@@ -43,33 +43,39 @@ export const PROJECTS: ProjectItem[] = [
 	{
 		id: 'alpha',
 		index: '01',
-		year: '2026',
-		stack: ['TypeScript', 'Astro', 'Svelte'],
+		year: '2025',
+		stack: ['Docker', 'Firewall', 'Cloudflare', 'DNS'],
 		repoUrl: 'https://github.com/example/projeto-alpha',
-		liveUrl: 'https://example.com/alpha',
 	},
 	{
 		id: 'beta',
 		index: '02',
-		year: '2026',
-		stack: ['Go', 'PostgreSQL', 'Docker'],
-		repoUrl: 'https://github.com/example/projeto-beta',
+		year: '2025',
+		stack: ['Godot'],
+		repoUrl: 'https://github.com/andre-felipe-wonsik-alves/3d-cellular-automata',
 	},
 	{
 		id: 'gamma',
 		index: '03',
-		year: '2025',
-		stack: ['Rust', 'WebAssembly', 'CLI'],
-		repoUrl: 'https://github.com/example/projeto-gamma',
-		liveUrl: 'https://example.com/gamma',
+		year: '2026',
+		stack: ['Python', 'Jupyter'],
+		repoUrl: 'https://github.com/andre-felipe-wonsik-alves/neural-ca',
 	},
 	{
 		id: 'delta',
 		index: '04',
-		year: '2025',
-		stack: ['Node.js', 'SQLite', 'REST'],
-		repoUrl: 'https://github.com/example/projeto-delta',
+		year: '2026',
+		stack: ['Godot'],
+		liveUrl: 'https://enerzilius.itch.io/countdown-chaos'
 	},
+		{
+		id: 'teta',
+		index: '05',
+		year: '2025',
+		stack: ['Godot'],
+		liveUrl: 'https://enerzilius.itch.io/chronos-club'
+	},
+
 ];
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [

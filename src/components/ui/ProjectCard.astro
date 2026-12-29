@@ -46,7 +46,7 @@ const { project, copy, repoLabel, liveLabel, externalLinkSuffix } = Astro.props;
 			</ul>
 
 			<div class="project-actions">
-				<a
+				{project.repoUrl && (<a
 					href={project.repoUrl}
 					target="_blank"
 					rel="noopener noreferrer"
@@ -55,7 +55,7 @@ const { project, copy, repoLabel, liveLabel, externalLinkSuffix } = Astro.props;
 					<span>{repoLabel}</span>
 					<span aria-hidden="true">↗</span>
 					<span class="sr-only"> {externalLinkSuffix}</span>
-				</a>
+				</a>)}
 				{
 					project.liveUrl && (
 						<a

@@ -57,36 +57,43 @@ export const ptBR: Dictionary = {
 	projects: {
 		title: 'Projetos',
 		subtitle:
-			'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Seleção de experimentos e aplicações de exemplo.',
+			'Alguns projetos pessoais que gostei de fazer.',
 		repoLabel: 'Repositório',
 		liveLabel: 'Demo',
 		items: {
 			alpha: {
-				title: 'Projeto Alpha',
+				title: 'Homelab',
 				summary:
-					'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin viverra, ligula sit amet ultrices semper, ligula arcu tristique sapien, a accumsan nisi mauris ac eros.',
-				role: 'Lorem / Ipsum',
+					'Comprei um computador usado e o transformei em um servidor caseiro para hospedar algumas aplicações (incluindo esse site).',
+				role: 'Dev Ops',
 				imageAlt: 'Prévia do Projeto Alpha',
 			},
 			beta: {
-				title: 'Projeto Beta',
+				title: '3D Cellular Automata',
 				summary:
-					'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.',
-				role: 'Dolor / Sit Amet',
+					'Desenvolvido para a disciplina de METEP da faculdade, após uma série de leituras de artigos, implementei um autômato celular que evolui de maneira simples de acordo com o ambiente.',
+				role: 'Pesquisa',
 				imageAlt: 'Prévia do Projeto Beta',
 			},
 			gamma: {
-				title: 'Projeto Gamma',
+				title: 'Geração de dados neurais artificiais',
 				summary:
-					'Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.',
-				role: 'Consectetur / Elit',
+					'Desenvolvido para a disciplina de TESC da faculdade. Após uma pesquisa, encontrei o artigo "A neuronal population model based on cellular automata to simulate the electrical waves of the brain" e decidi implementar algo parecido, mas para lidar com ondas cerebrais de pessoas com epilepsia.',
+				role: 'Pesquisa',
 				imageAlt: 'Prévia do Projeto Gamma',
 			},
 			delta: {
-				title: 'Projeto Delta',
+				title: 'Countdown Chaos',
 				summary:
-					'Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.',
-				role: 'Tempor / Labore',
+					'Nossa submissão para a GMTK26 (maior Game Jam do mundo)',
+				role: 'Jogo',
+				imageAlt: 'Prévia do Projeto Delta',
+			},
+			teta: {
+				title: 'Chronos Club',
+				summary:
+					'Primeiro jogo que desenvolvi e publiquei com meus amigos.',
+				role: 'Jogo',
 				imageAlt: 'Prévia do Projeto Delta',
 			},
 		},
