@@ -3,6 +3,7 @@ import { PROFILE } from '../../config/profile';
 import type { Dictionary } from '../../i18n';
 import SectionFrame from '../layout/SectionFrame.astro';
 import DynamicAge from '../ui/DynamicAge.svelte';
+import ExperienceTable from '../ui/ExperienceTable.astro';
 
 interface Props {
 	dict: Dictionary;
@@ -13,54 +14,68 @@ const { dict, initialAge } = Astro.props;
 ---
 
 <SectionFrame id="about" title={dict.about.title}>
-	<div class="about-layout">
-		<div class="about-copy">
-			<p class="about-lead">{dict.about.lead}</p>
-			{
-				dict.about.paragraphs.map((paragraph) => (
-					<p class="about-paragraph">{paragraph}</p>
-				))
-			}
+	<div class="about-stack">
+		<div class="about-layout">
+			<div class="about-copy">
+				<p class="about-lead">{dict.about.lead}</p>
+				{
+					dict.about.paragraphs.map((paragraph) => (
+						<p class="about-paragraph">{paragraph}</p>
+					))
+				}
+			</div>
+
+			<div class="spec-sheet">
+				<h3 class="spec-title">{dict.about.factsTitle}</h3>
+				<dl class="spec-list">
+					<div class="spec-row">
+						<dt>{dict.about.facts.nameLabel}</dt>
+						<dd>{PROFILE.fullName}</dd>
+					</div>
+					<div class="spec-row">
+						<dt>{dict.about.facts.ageLabel}</dt>
+						<dd class="tabular-nums">
+							<DynamicAge
+								client:load
+								birthYear={PROFILE.birthYear}
+								birthMonth={PROFILE.birthMonth}
+								birthDay={PROFILE.birthDay}
+								initialAge={initialAge}
+							/>
+							{' '}{dict.hero.metaAgeUnit}
+						</dd>
+					</div>
+					<div class="spec-row">
+						<dt>{dict.about.facts.bornLabel}</dt>
+						<dd class="tabular-nums">{PROFILE.birthYear}</dd>
+					</div>
+					<div class="spec-row">
+						<dt>{dict.about.facts.locationLabel}</dt>
+						<dd>{dict.about.facts.locationValue}</dd>
+					</div>
+					<div class="spec-row">
+						<dt>{dict.about.facts.focusLabel}</dt>
+						<dd>{dict.about.facts.focusValue}</dd>
+					</div>
+				</dl>
+			</div>
 		</div>
 
-		<div class="spec-sheet">
-			<h3 class="spec-title">{dict.about.factsTitle}</h3>
-			<dl class="spec-list">
-				<div class="spec-row">
-					<dt>{dict.about.facts.nameLabel}</dt>
-					<dd>{PROFILE.fullName}</dd>
-				</div>
-				<div class="spec-row">
-					<dt>{dict.about.facts.ageLabel}</dt>
-					<dd class="tabular-nums">
-						<DynamicAge
-							client:load
-							birthYear={PROFILE.birthYear}
-							birthMonth={PROFILE.birthMonth}
-							birthDay={PROFILE.birthDay}
-							initialAge={initialAge}
-						/>
-						{' '}{dict.hero.metaAgeUnit}
-					</dd>
-				</div>
-				<div class="spec-row">
-					<dt>{dict.about.facts.bornLabel}</dt>
-					<dd class="tabular-nums">{PROFILE.birthYear}</dd>
-				</div>
-				<div class="spec-row">
-					<dt>{dict.about.facts.locationLabel}</dt>
-					<dd>{dict.about.facts.locationValue}</dd>
-				</div>
-				<div class="spec-row">
-					<dt>{dict.about.facts.focusLabel}</dt>
-					<dd>{dict.about.facts.focusValue}</dd>
-				</div>
-			</dl>
-		</div>
+		<ExperienceTable
+			title={dict.about.experience.title}
+			columns={dict.about.experience.columns}
+			items={dict.about.experience.items}
+		/>
 	</div>
 </SectionFrame>
 
 <style>
+	.about-stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-10);
+	}
+
 	.about-layout {
 		display: flex;
 		flex-direction: column;

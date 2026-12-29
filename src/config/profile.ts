@@ -45,7 +45,6 @@ export const PROJECTS: ProjectItem[] = [
 		index: '01',
 		year: '2025',
 		stack: ['Docker', 'Firewall', 'Cloudflare', 'DNS'],
-		repoUrl: 'https://github.com/example/projeto-alpha',
 	},
 	{
 		id: 'beta',

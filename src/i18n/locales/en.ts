@@ -55,6 +55,35 @@ export const en: Dictionary = {
 			focusLabel: 'Focus',
 			focusValue: 'Lorem / Ipsum / Dolor',
 		},
+		experience: {
+			title: 'Work / Projects / Internships',
+			columns: {
+				company: 'Company',
+				location: 'Location',
+				year: 'Year',
+				duration: 'Time span',
+			},
+			items: [
+				{
+					company: 'Lorem Ipsum Tech',
+					location: 'Curitiba, BR',
+					year: '2026',
+					duration: 'Jan — Present',
+				},
+				{
+					company: 'Dolor Sit Labs',
+					location: 'Remote',
+					year: '2025',
+					duration: 'Mar — Nov',
+				},
+				{
+					company: 'Consectetur Studio',
+					location: 'Lorem Ipsum, BR',
+					year: '2024',
+					duration: 'Jun — Dec',
+				},
+			],
+		},
 	},
 	projects: {
 		index: '02',

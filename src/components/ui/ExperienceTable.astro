@@ -1,0 +1,178 @@
+---
+import type { ExperienceEntry } from '../../i18n/types';
+
+interface Props {
+	title: string;
+	columns: {
+		company: string;
+		location: string;
+		year: string;
+		duration: string;
+	};
+	items: ExperienceEntry[];
+}
+
+const { title, columns, items } = Astro.props;
+---
+
+<div class="experience-sheet">
+	<h3 class="experience-title">{title}</h3>
+
+	<table class="experience-table">
+		<thead>
+			<tr>
+				<th scope="col">{columns.company}</th>
+				<th scope="col">{columns.location}</th>
+				<th scope="col">{columns.year}</th>
+				<th scope="col">{columns.duration}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				items.map((item) => (
+					<tr>
+						<td data-label={columns.company} class="cell-company">
+							{item.company}
+						</td>
+						<td data-label={columns.location} class="cell-location">
+							{item.location}
+						</td>
+						<td data-label={columns.year} class="cell-year tabular-nums">
+							{item.year}
+						</td>
+						<td
+							data-label={columns.duration}
+							class="cell-duration tabular-nums"
+						>
+							{item.duration}
+						</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.experience-sheet {
+		border: var(--border-thin) solid var(--color-border);
+		background-color: var(--color-bg-elevated);
+	}
+
+	.experience-title {
+		padding: var(--space-3) var(--space-5);
+		border-bottom: var(--border-thin) solid var(--color-border);
+		background-color: var(--color-bg-subtle);
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.experience-table {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+		font-family: var(--font-mono);
+	}
+
+	.experience-table thead {
+		display: none;
+	}
+
+	.experience-table tbody,
+	.experience-table tr,
+	.experience-table td {
+		display: block;
+	}
+
+	.experience-table tr {
+		padding: var(--space-4) var(--space-5);
+		border-bottom: var(--border-thin) solid var(--color-border-subtle);
+	}
+
+	.experience-table tbody tr:last-child {
+		border-bottom: none;
+	}
+
+	.experience-table td {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-1);
+		padding-block: var(--space-1);
+		font-size: var(--text-sm);
+		color: var(--color-ink);
+		overflow-wrap: break-word;
+	}
+
+	.experience-table td::before {
+		content: attr(data-label);
+		font-size: var(--text-xs);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--color-ink-muted);
+	}
+
+	.cell-company {
+		font-weight: 600;
+	}
+
+	.cell-location,
+	.cell-duration {
+		color: var(--color-ink-muted);
+	}
+
+	.cell-year {
+		font-weight: 600;
+	}
+
+	@media (min-width: 680px) {
+		.experience-table thead {
+			display: table-header-group;
+		}
+
+		.experience-table tbody {
+			display: table-row-group;
+		}
+
+		.experience-table tr {
+			display: table-row;
+			padding: 0;
+		}
+
+		.experience-table th,
+		.experience-table td {
+			display: table-cell;
+			padding: var(--space-3) var(--space-5);
+			vertical-align: middle;
+		}
+
+		.experience-table th {
+			border-bottom: var(--border-thin) solid var(--color-border);
+			font-size: var(--text-xs);
+			font-weight: 500;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--color-ink-muted);
+		}
+
+		.experience-table td {
+			border-bottom: var(--border-thin) solid var(--color-border-subtle);
+		}
+
+		.experience-table tbody tr:last-child td {
+			border-bottom: none;
+		}
+
+		.experience-table td::before {
+			content: none;
+		}
+
+		.cell-year,
+		.cell-duration {
+			white-space: nowrap;
+		}
+	}
+</style>

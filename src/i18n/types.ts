@@ -7,6 +7,13 @@ export interface ProjectCopy {
 	imageAlt?: string;
 }
 
+export interface ExperienceEntry {
+	company: string;
+	location: string;
+	year: string;
+	duration: string;
+}
+
 export interface Dictionary {
 	meta: {
 		title: string;
@@ -54,6 +61,16 @@ export interface Dictionary {
 			locationValue: string;
 			focusLabel: string;
 			focusValue: string;
+		};
+		experience: {
+			title: string;
+			columns: {
+				company: string;
+				location: string;
+				year: string;
+				duration: string;
+			};
+			items: ExperienceEntry[];
 		};
 	};
 	projects: {
