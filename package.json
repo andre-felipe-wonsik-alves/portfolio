@@ -9,9 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.12",
     "@astrojs/svelte": "^9.1.7",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "@fontsource/ibm-plex-sans": "^6.0.1",

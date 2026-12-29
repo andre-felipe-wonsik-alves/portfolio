@@ -12,9 +12,9 @@ interface Props {
 const { locale, dict } = Astro.props;
 
 const navItems = [
-	{ href: '#about', index: dict.about.index, label: dict.nav.about },
-	{ href: '#projects', index: dict.projects.index, label: dict.nav.projects },
-	{ href: '#links', index: dict.links.index, label: dict.nav.links },
+	{ href: '#about', label: dict.nav.about },
+	{ href: '#projects', label: dict.nav.projects },
+	{ href: '#links',label: dict.nav.links },
 ];
 ---
 
@@ -26,7 +26,6 @@ const navItems = [
 			{
 				navItems.map((item) => (
 					<a href={item.href} class="nav-link">
-						<span class="nav-index tabular-nums">{item.index}</span>
 						<span class="nav-label">{item.label}</span>
 					</a>
 				))

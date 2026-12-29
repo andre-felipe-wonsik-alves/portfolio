@@ -1,7 +1,6 @@
 <script lang="ts">
 	interface NavItem {
 		href: string;
-		index: string;
 		label: string;
 	}
 
@@ -68,7 +67,6 @@
 							class="menu-link"
 							onclick={() => closeMenu(false)}
 						>
-							<span class="menu-index tabular-nums">{item.index}</span>
 							<span class="menu-label">{item.label}</span>
 							<span class="menu-arrow" aria-hidden="true">→</span>
 						</a>
